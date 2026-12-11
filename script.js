@@ -33,7 +33,7 @@ function getLocalDateString(date = new Date()) {
 /* BUG 5: the saved value is read from a different key than the save function uses. */
 function loadExpenses() {
   try {
-    const saved = localStorage.getItem("spendwise-expenses");
+   const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) return [];
     const parsed = JSON.parse(saved);
     if (!Array.isArray(parsed)) return [];
