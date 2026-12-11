@@ -152,8 +152,13 @@ function renderExpenses() {
 
 /* BUG 4: deletion changes the array and storage but does not re-render the dashboard/list. */
 function deleteExpense(id) {
-  expenses = expenses.filter((expense) => expense.id !== id);
-  saveExpenses();
+
+    expenses = expenses.filter((expense) => expense.id !== id);
+
+    saveExpenses();
+
+    renderExpenses();
+
 }
 
 form.addEventListener("submit", (event) => {
