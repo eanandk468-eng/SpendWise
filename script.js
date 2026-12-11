@@ -137,7 +137,9 @@ function renderExpenses() {
 
   /* BUG 3: this condition excludes the selected category instead of keeping it. */
   const filteredExpenses = expenses
-    .filter((expense) => selectedCategory === "All" || expense.category !== selectedCategory)
+     
+.filter((expense) => selectedCategory === "All" || expense.category === selectedCategory)
+
     /* BUG 2: the search checks the category text rather than the expense name. */
 .filter((expense) => expense.title.toLocaleLowerCase().includes(query))
     .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
